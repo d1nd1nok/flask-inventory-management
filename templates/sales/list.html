@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block header %}Sales{% endblock %}
+
+{% block actions %}
+<a href="{{ url_for('new_sale') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> New Sale
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Sale ID</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Total Amount</th>
+                        <th>Amount Paid</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in sales %}
+                    <tr>
+                        <td>{{ sale.Sale_ID }}</td>
+                        <td>{{ sale.Date }}</td>
+                        <td>{{ sale.Customer_Name or 'Walking Customer' }}</td>
+                        <td>{{ "%.2f"|format(sale.Total_Amount) }}</td>
+                        <td>{{ "%.2f"|format(sale.Amount_Paid) }}</td>
+                        <td>
+                            <a href="{{ url_for('sale_details', sale_id=sale.Sale_ID) }}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

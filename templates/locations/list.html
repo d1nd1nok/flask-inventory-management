@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block header %}Inventory Locations{% endblock %}
+
+{% block actions %}
+<a href="{{ url_for('add_location') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> Add Location
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Location Name</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for location in locations %}
+                    <tr>
+                        <td>{{ location.Location_ID }}</td>
+                        <td>{{ location.Location_Name }}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block header %}Purchase Details #{{ purchase.Purchase_ID }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Purchase Information</h5>
+                <p><strong>Date:</strong> {{ purchase.Date }}</p>
+                <p><strong>Supplier:</strong> {{ purchase.Supplier_Name }}</p>
+            </div>
+            <div class="col-md-6">
+                <h5>Payment Information</h5>
+                <p><strong>Total Amount:</strong> {{ "%.2f"|format(purchase.Total_Amount) }}</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for detail in purchase_details %}
+                    <tr>
+                        <td>{{ detail.Product_Name }}</td>
+                        <td>{{ detail.Quantity }}</td>
+                        <td>{{ "%.2f"|format(detail.Price) }}</td>
+                        <td>{{ "%.2f"|format(detail.Quantity * detail.Price) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                        <td>{{ "%.2f"|format(purchase.Total_Amount) }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="mt-3">
+            <a href="{{ url_for('purchases') }}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Purchases
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

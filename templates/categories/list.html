@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block header %}Product Categories{% endblock %}
+
+{% block actions %}
+<a href="{{ url_for('add_category') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> Add Category
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Product Count</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category in categories %}
+                    <tr>
+                        <td>{{ category.Category }}</td>
+                        <td>{{ category.Product_Count }}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

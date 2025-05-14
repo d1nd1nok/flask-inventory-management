@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block header %}Suppliers{% endblock %}
+
+{% block actions %}
+<a href="{{ url_for('add_supplier') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> Add Supplier
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Contact No</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for supplier in suppliers %}
+                    <tr>
+                        <td>{{ supplier.Supplier_ID }}</td>
+                        <td>{{ supplier.Name }}</td>
+                        <td>{{ supplier.Contact_No }}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

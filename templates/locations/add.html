@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block header %}Add Location{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('add_location') }}">
+            <div class="mb-3">
+                <label for="name" class="form-label">Location Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Location</button>
+            <a href="{{ url_for('locations') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

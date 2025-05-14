@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block header %}Add Customer{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('add_customer') }}">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="mb-3">
+                <label for="type" class="form-label">Customer Type</label>
+                <select class="form-select" id="type" name="type" required>
+                    <option value="Retail">Retail</option>
+                    <option value="Wholesale">Wholesale</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="contact_info" class="form-label">Contact Info</label>
+                <input type="text" class="form-control" id="contact_info" name="contact_info">
+            </div>
+            <button type="submit" class="btn btn-primary">Add Customer</button>
+            <a href="{{ url_for('customers') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

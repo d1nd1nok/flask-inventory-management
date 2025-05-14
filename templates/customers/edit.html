@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block header %}Edit Customer{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('edit_customer', customer_id=customer.Customer_ID) }}">
+            <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{ customer.Name }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="type" class="form-label">Customer Type</label>
+                <select class="form-select" id="type" name="type" required>
+                    <option value="Retail" {% if customer.Type == 'Retail' %}selected{% endif %}>Retail</option>
+                    <option value="Wholesale" {% if customer.Type == 'Wholesale' %}selected{% endif %}>Wholesale</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="contact_info" class="form-label">Contact Info</label>
+                <input type="text" class="form-control" id="contact_info" name="contact_info" value="{{ customer.Contact_Info }}">
+            </div>
+            <button type="submit" class="btn btn-primary">Update Customer</button>
+            <a href="{{ url_for('customers') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script>{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-4">Manage Inventory</h2>
+    <form method="POST" class="mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <select name="product_id" class="p-2 border rounded">
+                {% for product in products %}
+                <option value="{{ product.Product_ID }}">{{ product.Name }}</option>
+                {% endfor %}
+            </select>
+            <select name="from_location" class="p-2 border rounded">
+                {% for location in locations %}
+                <option value="{{ location.Location_ID }}">{{ location.Location_Name }}</option>
+                {% endfor %}
+            </select>
+            <select name="to_location" class="p-2 border rounded">
+                {% for location in locations %}
+                <option value="{{ location.Location_ID }}">{{ location.Location_Name }}</option>
+                {% endfor %}
+            </select>
+            <input type="number" name="quantity" placeholder="Quantity" class="p-2 border rounded" min="1">
+        </div>
+        <button type="submit" class="mt-4 bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Transfer Inventory</button>
+    </form>
+    
+    <h3 class="text-lg font-bold mb-2">Current Inventory</h3>
+    <table class="w-full">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="p-2">Product</th>
+                <th class="p-2">Location</th>
+                <th class="p-2">Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in inventory %}
+            <tr>
+                <td class="p-2">{{ item.Product_ID }}</td>
+                <td class="p-2">{{ item.Location_ID }}</td>
+                <td class="p-2">{{ item.Quantity }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

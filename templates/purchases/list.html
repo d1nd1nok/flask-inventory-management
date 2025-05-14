@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block header %}Purchases{% endblock %}
+
+{% block actions %}
+<a href="{{ url_for('new_purchase') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> New Purchase
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Purchase ID</th>
+                        <th>Date</th>
+                        <th>Supplier</th>
+                        <th>Total Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for purchase in purchases %}
+                    <tr>
+                        <td>{{ purchase.Purchase_ID }}</td>
+                        <td>{{ purchase.Date }}</td>
+                        <td>{{ purchase.Supplier_Name }}</td>
+                        <td>{{ "%.2f"|format(purchase.Total_Amount) }}</td>
+                        <td>
+                            <a href="{{ url_for('purchase_details', purchase_id=purchase.Purchase_ID) }}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

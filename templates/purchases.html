@@ -1,0 +1,107 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script>{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <h2 class="text-2xl font-bold mb-4">New Purchase</h2>
+    <form method="POST" id="purchaseForm">
+        <div class="mb-4">
+            <label class="block text-gray-700">Supplier</label>
+            <select name="supplier_id" class="w-full p-2 border rounded">
+                {% for supplier in suppliers %}
+                <option value="{{ supplier.Supplier_ID }}">{{ supplier.Name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="mb-4">
+            <label class="block text-gray-700">Inventory Location</label>
+            <select name="location_id" class="w-full p-2 border rounded">
+                {% for location in locations %}
+                <option value="{{ location.Location_ID }}">{{ location.Location_Name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="mb-4">
+            <h3 class="text-lg font-bold">Products</h3>
+            <div id="productList">
+                <div class="product-item mb-2 flex">
+                    <select name="product_id" class="w-1/3 p-2 border rounded mr-2">
+                        {% for product in products %}
+                        <option value="{{ product.Product_ID }}" data-price="{{ product.General_Wholesale_Price }}">{{ product.Name }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="number" name="quantity" placeholder="Quantity" class="w-1/3 p-2 border rounded mr-2" min="1">
+                    <input type="number" name="price" placeholder="Price" class="w-1/3 p-2 border rounded" step="0.01">
+                </div>
+            </div>
+            <button type="button" onclick="addProduct()" class="mt-2 text-blue-600">Add Another Product</button>
+        </div>
+        
+        <input type="hidden" name="products" id="productsInput">
+        <button type="submit" class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700">Record Purchase</button>
+    </form>
+</div>
+
+<script>
+function addProduct() {
+    const productList = document.getElementById('productList');
+    const newProduct = productList.children[0].cloneNode(true);
+    newProduct.querySelector('input[name="quantity"]').value = '';
+    newProduct.querySelector('input[name="price"]').value = '';
+    productList.appendChild(newProduct);
+}
+
+document.getElementById('purchaseForm').addEventListener('submit', function(e) {
+    const products = [];
+    document.querySelectorAll('.product-item').forEach(item => {
+        products.push({
+            id: item.querySelector('select').value,
+            quantity: item.querySelector('input[name="quantity"]').value,
+            price: item.querySelector('input[name="price"]').value
+        });
+    });
+    document _
+
+.getElementById('productsInput').value = JSON.stringify(products);
+});
+</script>
+{% endblock %}

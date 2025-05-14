@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+
+{% block header %}New Sale{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('new_sale') }}" id="saleForm">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="walkingCustomer" name="customer_id" value="walking">
+                        <label class="form-check-label" for="walkingCustomer">
+                            Walking Customer
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-6" id="customerSelectSection">
+                    <label for="customerSearch" class="form-label">Customer</label>
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control" id="customerSearch" placeholder="Search by name or ID">
+                        <button class="btn btn-outline-secondary" type="button" id="searchCustomerBtn">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+                    <div id="customerInfo" class="mt-2 p-2 bg-light rounded" style="display: none;">
+                        <input type="hidden" id="customerId" name="customer_id">
+                        <p><strong>Name:</strong> <span id="customerName"></span></p>
+                        <p><strong>Type:</strong> <span id="customerType"></span></p>
+                    </div>
+                    <div class="mt-2">
+                        <button class="btn btn-link p-0" type="button" id="addNewCustomerBtn">+ Add New Customer</button>
+                    </div>
+                    <div id="newCustomerForm" class="mt-2 p-2 bg-light rounded" style="display: none;">
+                        <div class="mb-2">
+                            <label for="newCustomerName" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="newCustomerName">
+                        </div>
+                        <div class="mb-2">
+                            <label for="newCustomerType" class="form-label">Type</label>
+                            <select class="form-select" id="newCustomerType">
+                                <option value="Retail">Retail</option>
+                                <option value="Wholesale">Wholesale</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label for="newCustomerContact" class="form-label">Contact Info</label>
+                            <input type="text" class="form-control" id="newCustomerContact">
+                        </div>
+                        <button class="btn btn-success btn-sm" type="button" id="saveNewCustomerBtn">Save Customer</button>
+                        <button class="btn btn-secondary btn-sm" type="button" id="cancelNewCustomerBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <h5>Sale Items</h5>
+                    <div class="table-responsive">
+                        <table class="table" id="itemsTable">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="itemsBody">
+                                <!-- Items will be added here -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-end"><strong>Total:</strong></td>
+                                    <td id="saleTotal">$0.00</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <select class="form-select" id="productSelect">
+                            <option selected disabled>Select Product</option>
+                            {% for product in products %}
+                            <option value="{{ product.Product_ID }}" 
+                                    data-retail="{{ product.General_Retail_Price }}" 
+                                    data-wholesale="{{ product.General_Wholesale_Price }}">
+                                {{ product.Name }} (Stock: {{ product.Stock_Quantity }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <input type="number" class="form-control" id="productQuantity" placeholder="Qty" min="1" value="1">
+                        <button class="btn btn-primary" type="button" id="addItemBtn">
+                            <i class="bi bi-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <label for="amount_paid" class="form-label">Amount Paid</label>
+                    <input type="number" step="0.01" class="form-control" id="amount_paid" name="amount_paid" value="0.00">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Complete Sale
+                    </button>
+                    <a href="{{ url_for('sales') }}" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const walkingCustomerCheckbox = document.getElementById('walkingCustomer');
+        const customerSelectSection = document.getElementById('customerSelectSection');
+        const customerSearch = document.getElementById('customerSearch');
+        const searchCustomerBtn = document.getElementById('searchCustomerBtn');
+        const customerInfo = document.getElementById('customerInfo');
+        const customerId = document.getElementById('customerId');
+        const customerName = document.getElementById('customerName');
+        const customerType = document.getElementById('customerType');
+        const productSelect = document.getElementById('productSelect');
+        const productQuantity = document.getElementById('productQuantity');
+        const addItemBtn = document.getElementById('addItemBtn');
+        const itemsBody = document.getElementById('itemsBody');
+        const saleTotal = document.getElementById('saleTotal');
+        const saleForm = document.getElementById('saleForm');
+        const addNewCustomerBtn = document.getElementById('addNewCustomerBtn');
+        const newCustomerForm = document.getElementById('newCustomerForm');
+        const saveNewCustomerBtn = document.getElementById('saveNewCustomerBtn');
+        const cancelNewCustomerBtn = document.getElementById('cancelNewCustomerBtn');
+        const newCustomerName = document.getElementById('newCustomerName');
+        const newCustomerType = document.getElementById('newCustomerType');
+        const newCustomerContact = document.getElementById('newCustomerContact');
+        
+        // Toggle customer selection based on walking customer checkbox
+        walkingCustomerCheckbox.addEventListener('change', function() {
+            customerSelectSection.style.display = this.checked ? 'none' : 'block';
+            customerInfo.style.display = 'none';
+            customerId.value = '';
+        });
+        
+        // Search customer
+        searchCustomerBtn.addEventListener('click', function() {
+            const query = customerSearch.value.trim();
+            if (!query) return;
+            
+            fetch(`/customers/search?query=${encodeURIComponent(query)}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                        return;
+                    }
+                    
+                    if (data.length > 0) {
+                        const customer = data[0];
+                        customerName.textContent = customer.Name;
+                        customerType.textContent = customer.Type;
+                        customerId.value = customer.Customer_ID;
+                        customerInfo.style.display = 'block';
+                    } else {
+                        alert('No customer found');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error searching for customer');
+                });
+        });
+        
+        // Sale items management
+        const items = [];
+        
+        function updateSaleTotal() {
+            const total = items.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+            saleTotal.textContent = `$${total.toFixed(2)}`;
+        }
+        
+        addItemBtn.addEventListener('click', function() {
+            const productId = productSelect.value;
+            const productText = productSelect.options[productSelect.selectedIndex].text;
+            const quantity = parseInt(productQuantity.value);
+            
+            if (!productId || isNaN(quantity) || quantity <= 0) {
+                alert('Please select a product and enter a valid quantity');
+                return;
+            }
+            
+            // Determine price based on customer type
+            let price;
+            if (walkingCustomerCheckbox.checked) {
+                price = parseFloat(productSelect.options[productSelect.selectedIndex].dataset.retail);
+            } else {
+                const isWholesale = customerType.textContent === 'Wholesale';
+                price = parseFloat(productSelect.options[productSelect.selectedIndex].dataset[isWholesale ? 'wholesale' : 'retail']);
+            }
+            
+            // Check if product already exists in items
+            const existingItemIndex = items.findIndex(item => item.product_id == productId);
+            
+            if (existingItemIndex >= 0) {
+                // Update existing item
+                items[existingItemIndex].quantity += quantity;
+                
+                // Update table row
+                const row = document.querySelector(`#itemsTable tr[data-product-id="${productId}"]`);
+                row.cells[1].textContent = items[existingItemIndex].quantity;
+                row.cells[3].textContent = `$${(items[existingItemIndex].quantity * price).toFixed(2)}`;
+            } else {
+                // Add new item
+                items.push({
+                    product_id: productId,
+                    quantity: quantity,
+                    price: price
+                });
+                
+                // Add table row
+                const row = itemsBody.insertRow();
+                row.setAttribute('data-product-id', productId);
+                row.innerHTML = `
+                    <td>${productText.split(' (Stock:')[0]}</td>
+                    <td>${quantity}</td>
+                    <td>$${price.toFixed(2)}</td>
+                    <td>$${(quantity * price).toFixed(2)}</td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-danger remove-item">
+                            <i class="bi bi-trash"></i> Remove
+                        </button>
+                    </td>
+                `;
+            }
+            
+            updateSaleTotal();
+            
+            // Reset form
+            productSelect.value = '';
+            productQuantity.value = 1;
+        });
+        
+        // Remove item event delegation
+        itemsBody.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-item') || e.target.closest('.remove-item')) {
+                const row = e.target.closest('tr');
+                const productId = row.getAttribute('data-product-id');
+                
+                // Remove from items array
+                const itemIndex = items.findIndex(item => item.product_id == productId);
+                if (itemIndex >= 0) {
+                    items.splice(itemIndex, 1);
+                }
+                
+                // Remove row
+                row.remove();
+                updateSaleTotal();
+            }
+        });
+        
+        // Form submission
+        saleForm.addEventListener('submit', function(e) {
+            if (items.length === 0) {
+                e.preventDefault();
+                alert('Please add at least one item to the sale');
+                return;
+            }
+            
+            if (!walkingCustomerCheckbox.checked && !customerId.value) {
+                e.preventDefault();
+                alert('Please select a customer or mark as walking customer');
+                return;
+            }
+            
+            // Add hidden inputs for each item
+            items.forEach((item, index) => {
+                const productIdInput = document.createElement('input');
+                productIdInput.type = 'hidden';
+                productIdInput.name = `product_id[${index}]`;
+                productIdInput.value = item.product_id;
+                saleForm.appendChild(productIdInput);
+                
+                const quantityInput = document.createElement('input');
+                quantityInput.type = 'hidden';
+                quantityInput.name = `quantity[${index}]`;
+                quantityInput.value = item.quantity;
+                saleForm.appendChild(quantityInput);
+                
+                const priceInput = document.createElement('input');
+                priceInput.type = 'hidden';
+                priceInput.name = `price[${index}]`;
+                priceInput.value = item.price;
+                saleForm.appendChild(priceInput);
+            });
+        });
+
+        addNewCustomerBtn.addEventListener('click', function() {
+            newCustomerForm.style.display = 'block';
+            addNewCustomerBtn.style.display = 'none';
+        });
+
+        cancelNewCustomerBtn.addEventListener('click', function() {
+            newCustomerForm.style.display = 'none';
+            addNewCustomerBtn.style.display = 'inline';
+        });
+
+        saveNewCustomerBtn.addEventListener('click', function() {
+            const name = newCustomerName.value.trim();
+            const type = newCustomerType.value;
+            const contact = newCustomerContact.value.trim();
+            if (!name) {
+                alert('Name is required');
+                return;
+            }
+            fetch('/customers/add', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}&contact_info=${encodeURIComponent(contact)}`
+            })
+            .then(response => {
+                if (response.redirected) {
+                    // After adding, search for the customer by name
+                    fetch(`/customers/search?query=${encodeURIComponent(name)}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.length > 0) {
+                                const customer = data[0];
+                                customerName.textContent = customer.Name;
+                                customerType.textContent = customer.Type;
+                                customerId.value = customer.Customer_ID;
+                                customerInfo.style.display = 'block';
+                                newCustomerForm.style.display = 'none';
+                                addNewCustomerBtn.style.display = 'inline';
+                            }
+                        });
+                } else {
+                    alert('Failed to add customer');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

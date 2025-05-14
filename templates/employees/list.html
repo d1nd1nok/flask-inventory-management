@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block header %}Employees{% endblock %}
+
+{% block actions %}
+<a href="{{ url_for('add_employee') }}" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> Add Employee
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Monthly Salary</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for employee in employees %}
+                    <tr>
+                        <td>{{ employee.Employee_ID }}</td>
+                        <td>{{ employee.Name }}</td>
+                        <td>{{ employee.Contact }}</td>
+                        <td>{{ "%.2f"|format(employee.Monthly_Salary) }}</td>
+                        <td>
+                            <a href="{{ url_for('employee_salary') }}?employee_id={{ employee.Employee_ID }}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-cash"></i> Pay Salary
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}$

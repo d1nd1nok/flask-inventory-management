@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+
+{% block header %}New Purchase{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('new_purchase') }}" id="purchaseForm">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="supplier_id" id="existingSupplier" value="" checked>
+                        <label class="form-check-label" for="existingSupplier">
+                            Existing Supplier
+                        </label>
+                    </div>
+                    <select class="form-select" id="supplierSelect" name="supplier_id">
+                        <option value="" selected disabled>Select Supplier</option>
+                        {% for supplier in suppliers %}
+                        <option value="{{ supplier.Supplier_ID }}">{{ supplier.Name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="supplier_id" id="newSupplier" value="new">
+                        <label class="form-check-label" for="newSupplier">
+                            New Supplier
+                        </label>
+                    </div>
+                    <div id="newSupplierFields" style="display: none;">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="supplier_name" name="supplier_name" placeholder="Supplier Name">
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="supplier_contact" name="supplier_contact" placeholder="Contact No">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-12">
+                    <h5>Purchase Items</h5>
+                    <div class="table-responsive">
+                        <table class="table" id="itemsTable">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Location</th>
+                                    <th>Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="itemsBody">
+                                <!-- Items will be added here -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4" class="text-end"><strong>Total:</strong></td>
+                                    <td id="purchaseTotal">0.00</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <select class="form-select" id="productSelect">
+                            <option selected disabled>Select Product</option>
+                            {% for product in products %}
+                            <option value="{{ product.Product_ID }}">
+                                {{ product.Name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <input type="number" class="form-control" id="productQuantity" placeholder="Qty" min="1" value="1">
+                        <input type="number" step="0.01" class="form-control" id="productPrice" placeholder="Price" min="0">
+                        <select class="form-select" id="locationSelect">
+                            <option selected disabled>Select Location</option>
+                            {% for location in locations %}
+                            <option value="{{ location.Location_ID }}">{{ location.Location_Name }}</option>
+                            {% endfor %}
+                        </select>
+                        <button class="btn btn-primary" type="button" id="addItemBtn">
+                            <i class="bi bi-plus"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-circle"></i> Record Purchase
+                    </button>
+                    <a href="{{ url_for('purchases') }}" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const existingSupplierRadio = document.getElementById('existingSupplier');
+        const newSupplierRadio = document.getElementById('newSupplier');
+        const supplierSelect = document.getElementById('supplierSelect');
+        const newSupplierFields = document.getElementById('newSupplierFields');
+        const productSelect = document.getElementById('productSelect');
+        const productQuantity = document.getElementById('productQuantity');
+        const productPrice = document.getElementById('productPrice');
+        const locationSelect = document.getElementById('locationSelect');
+        const addItemBtn = document.getElementById('addItemBtn');
+        const itemsBody = document.getElementById('itemsBody');
+        const purchaseTotal = document.getElementById('purchaseTotal');
+        const purchaseForm = document.getElementById('purchaseForm');
+        
+        // Toggle supplier fields
+        existingSupplierRadio.addEventListener('change', function() {
+            if (this.checked) {
+                supplierSelect.disabled = false;
+                newSupplierFields.style.display = 'none';
+            }
+        });
+        
+        newSupplierRadio.addEventListener('change', function() {
+            if (this.checked) {
+                supplierSelect.disabled = true;
+                newSupplierFields.style.display = 'block';
+            }
+        });
+        
+        // Purchase items management
+        const items = [];
+        
+        function updatePurchaseTotal() {
+            const total = items.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+            purchaseTotal.textContent = `{total.toFixed(2)}`;
+        }
+        
+        addItemBtn.addEventListener('click', function() {
+            const productId = productSelect.value;
+            const productText = productSelect.options[productSelect.selectedIndex].text;
+            const quantity = parseInt(productQuantity.value);
+            const price = parseFloat(productPrice.value);
+            const locationId = locationSelect.value;
+            const locationText = locationSelect.options[locationSelect.selectedIndex].text;
+            
+            if (!productId || isNaN(quantity) || quantity <= 0 || isNaN(price) || price <= 0 || !locationId) {
+                alert('Please fill all fields with valid values');
+                return;
+            }
+            
+            // Add new item
+            items.push({
+                product_id: productId,
+                quantity: quantity,
+                price: price,
+                location_id: locationId
+            });
+            
+            // Add table row
+            const row = itemsBody.insertRow();
+            row.innerHTML = `
+                <td>{productText}</td>
+                <td>{quantity}</td>
+                <td>{price.toFixed(2)}</td>
+                <td>{locationText}</td>
+                <td>{(quantity * price).toFixed(2)}</td>
+                <td>
+                    <button type="button" class="btn btn-sm btn-danger remove-item">
+                        <i class="bi bi-trash"></i> Remove
+                    </button>
+                </td>
+            `;
+            
+            updatePurchaseTotal();
+            
+            // Reset form
+            productSelect.value = '';
+            productQuantity.value = 1;
+            productPrice.value = '';
+            locationSelect.value = '';
+        });
+        
+        // Remove item event delegation
+        itemsBody.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-item') || e.target.closest('.remove-item')) {
+                const row = e.target.closest('tr');
+                const rowIndex = row.rowIndex - 1; // Account for header row
+                
+                // Remove from items array
+                items.splice(rowIndex, 1);
+                
+                // Remove row
+                row.remove();
+                updatePurchaseTotal();
+            }
+        });
+        
+        // Form submission
+        purchaseForm.addEventListener('submit', function(e) {
+            if (items.length === 0) {
+                e.preventDefault();
+                alert('Please add at least one item to the purchase');
+                return;
+            }
+            
+            if (!existingSupplierRadio.checked && !newSupplierRadio.checked) {
+                e.preventDefault();
+                alert('Please select a supplier option');
+                return;
+            }
+            
+            if (newSupplierRadio.checked && (!document.getElementById('supplier_name').value || !document.getElementById('supplier_contact').value)) {
+                e.preventDefault();
+                alert('Please fill all new supplier fields');
+                return;
+            }
+            
+            // Add hidden inputs for each item
+            items.forEach((item, index) => {
+                const productIdInput = document.createElement('input');
+                productIdInput.type = 'hidden';
+                productIdInput.name = `product_id[${index}]`;
+                productIdInput.value = item.product_id;
+                purchaseForm.appendChild(productIdInput);
+                
+                const quantityInput = document.createElement('input');
+                quantityInput.type = 'hidden';
+                quantityInput.name = `quantity[${index}]`;
+                quantityInput.value = item.quantity;
+                purchaseForm.appendChild(quantityInput);
+                
+                const priceInput = document.createElement('input');
+                priceInput.type = 'hidden';
+                priceInput.name = `price[${index}]`;
+                priceInput.value = item.price;
+                purchaseForm.appendChild(priceInput);
+                
+                const locationInput = document.createElement('input');
+                locationInput.type = 'hidden';
+                locationInput.name = `location_id[${index}]`;
+                locationInput.value = item.location_id;
+                purchaseForm.appendChild(locationInput);
+            });
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block header %}Reports{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Sales Reports</h5>
+                <p class="card-text">View detailed sales reports by date range, product category, and more.</p>
+                <a href="{{ url_for('sales_report') }}" class="btn btn-primary">
+                    <i class="bi bi-graph-up"></i> View Sales Reports
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Inventory Reports</h5>
+                <p class="card-text">View inventory status, stock levels, and product valuations.</p>
+                <a href="{{ url_for('inventory_report') }}" class="btn btn-primary">
+                    <i class="bi bi-box-seam"></i> View Inventory Reports
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
