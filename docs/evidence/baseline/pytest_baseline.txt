@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/sdilnaz/Desktop/reeng/project
+plugins: cov-7.1.0
+collected 0 items
+
+WARNING: Failed to generate report: No data to report.
+
+
+============================ no tests ran in 0.02s =============================

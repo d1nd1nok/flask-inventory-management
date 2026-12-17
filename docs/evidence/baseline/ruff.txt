@@ -1,0 +1,140 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> app.py:1:1
+  |
+1 | / from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, session
+2 | | from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+3 | | import sqlite3
+4 | | import os
+5 | | from werkzeug.security import generate_password_hash, check_password_hash
+6 | | from datetime import datetime
+7 | | import json
+  | |___________^
+8 |
+9 |   app = Flask(__name__)
+  |
+help: Organize imports
+   |
+   - from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, session
+   - from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+   - import sqlite3
+1  + import json
+2  | import os
+   - from werkzeug.security import generate_password_hash, check_password_hash
+3  + import sqlite3
+4  | from datetime import datetime
+   - import json
+5  |
+6  + from flask import (
+7  +     Flask,
+8  +     flash,
+9  +     jsonify,
+10 +     redirect,
+11 +     render_template,
+12 +     request,
+13 +     session,
+14 +     url_for,
+15 + )
+16 + from flask_login import (
+17 +     LoginManager,
+18 +     UserMixin,
+19 +     current_user,
+20 +     login_required,
+21 +     login_user,
+22 +     logout_user,
+23 + )
+24 + from werkzeug.security import check_password_hash, generate_password_hash
+25 +
+26 | app = Flask(__name__)
+   |
+
+F401 [*] `flask.session` imported but unused
+ --> app.py:1:87
+  |
+1 | from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, session
+  |                                                                                       ^^^^^^^
+2 | from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+3 | import sqlite3
+  |
+help: Remove unused import: `flask.session`
+  |
+  - from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, session
+1 + from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
+2 | from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+  |
+
+F401 [*] `flask_login.current_user` imported but unused
+ --> app.py:2:91
+  |
+1 | from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, session
+2 | from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+  |                                                                                           ^^^^^^^^^^^^
+3 | import sqlite3
+4 | import os
+  |
+help: Remove unused import: `flask_login.current_user`
+  |
+1 | from flask import Flask, render_template, request, redirect, url_for, flash, jsonify, session
+  - from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+2 + from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user
+3 | import sqlite3
+  |
+
+F401 [*] `os` imported but unused
+ --> app.py:4:8
+  |
+2 | from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
+3 | import sqlite3
+4 | import os
+  |        ^^
+5 | from werkzeug.security import generate_password_hash, check_password_hash
+6 | from datetime import datetime
+  |
+help: Remove unused import: `os`
+  |
+3 | import sqlite3
+  - import os
+4 | from werkzeug.security import generate_password_hash, check_password_hash
+  |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> app.py:985:12
+    |
+983 |         return jsonify({'success': True, 'message': 'Inventory transferred successfully'})
+984 |         
+985 |     except Exception as e:
+    |            ^^^^^^^^^
+986 |         conn.execute("ROLLBACK")
+987 |         return jsonify({'error': str(e)}), 500
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+    --> app.py:1056:16
+     |
+1054 |             flash('Inventory transferred successfully', 'success')
+1055 |             
+1056 |         except Exception as e:
+     |                ^^^^^^^^^
+1057 |             conn.execute("ROLLBACK")
+1058 |             flash(f'Error: {str(e)}', 'danger')
+     |
+
+RUF010 [*] Use explicit conversion flag
+    --> app.py:1058:29
+     |
+1056 |         except Exception as e:
+1057 |             conn.execute("ROLLBACK")
+1058 |             flash(f'Error: {str(e)}', 'danger')
+     |                             ^^^^^^
+1059 |         finally:
+1060 |             conn.close()
+     |
+help: Replace with conversion flag
+     |
+1057 |             conn.execute("ROLLBACK")
+     -             flash(f'Error: {str(e)}', 'danger')
+1058 +             flash(f'Error: {e!s}', 'danger')
+1059 |         finally:
+     |
+
+Found 7 errors.
+[*] 5 fixable with `--fix`.

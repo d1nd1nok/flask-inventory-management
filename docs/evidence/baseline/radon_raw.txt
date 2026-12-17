@@ -1,0 +1,24 @@
+app.py
+    LOC: 1184
+    LLOC: 634
+    SLOC: 914
+    Comments: 81
+    Single comments: 78
+    Multi: 0
+    Blank: 192
+    - Comment Stats
+        (C % L): 7%
+        (C % S): 9%
+        (C + M % L): 7%
+** Total **
+    LOC: 1184
+    LLOC: 634
+    SLOC: 914
+    Comments: 81
+    Single comments: 78
+    Multi: 0
+    Blank: 192
+    - Comment Stats
+        (C % L): 7%
+        (C % S): 9%
+        (C + M % L): 7%
