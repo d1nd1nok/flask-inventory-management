@@ -1,0 +1,7 @@
+app.py - A (43.80)
+inventory_app/db.py - A (50.77)
+inventory_app/services.py - A (29.95)
+inventory_app/routes_catalog.py - A (25.56)
+inventory_app/__init__.py - A (100.00)
+inventory_app/routes_transactions.py - A (31.68)
+inventory_app/routes_reports.py - A (52.98)

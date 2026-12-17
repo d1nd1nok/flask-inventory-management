@@ -1,0 +1,96 @@
+app.py
+    LOC: 121
+    LLOC: 71
+    SLOC: 92
+    Comments: 0
+    Single comments: 3
+    Multi: 0
+    Blank: 26
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+inventory_app/db.py
+    LOC: 96
+    LLOC: 44
+    SLOC: 77
+    Comments: 0
+    Single comments: 5
+    Multi: 0
+    Blank: 14
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+inventory_app/services.py
+    LOC: 300
+    LLOC: 141
+    SLOC: 251
+    Comments: 0
+    Single comments: 12
+    Multi: 0
+    Blank: 37
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+inventory_app/routes_catalog.py
+    LOC: 443
+    LLOC: 237
+    SLOC: 380
+    Comments: 0
+    Single comments: 2
+    Multi: 0
+    Blank: 61
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+inventory_app/__init__.py
+    LOC: 31
+    LLOC: 4
+    SLOC: 28
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+inventory_app/routes_transactions.py
+    LOC: 387
+    LLOC: 173
+    SLOC: 345
+    Comments: 0
+    Single comments: 2
+    Multi: 0
+    Blank: 40
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+inventory_app/routes_reports.py
+    LOC: 182
+    LLOC: 60
+    SLOC: 160
+    Comments: 0
+    Single comments: 2
+    Multi: 0
+    Blank: 20
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 1560
+    LLOC: 730
+    SLOC: 1333
+    Comments: 0
+    Single comments: 27
+    Multi: 0
+    Blank: 200
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
