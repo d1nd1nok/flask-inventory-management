@@ -1,0 +1,28 @@
+=== DB: InventoryDB.db (102400 bytes) ===
+Tables: ['Product', 'Customer', 'Sale', 'Sale_Details', 'Supplier', 'Purchases', 'Purchase_Details', 'Inventory_Location', 'Product_Inventory', 'Inventory_Transfers', 'Cargo_Services', 'Cargo_Transaction', 'Employees', 'Employee_Salary_Payment', 'admin_users']
+  Product: 3 rows
+  Customer: 2 rows
+  Sale: 4 rows
+  Sale_Details: 2 rows
+  Supplier: 0 rows
+  Purchases: 0 rows
+  Purchase_Details: 0 rows
+  Inventory_Location: 1 rows
+  Product_Inventory: 0 rows
+  Inventory_Transfers: 0 rows
+  Cargo_Services: 0 rows
+  Cargo_Transaction: 0 rows
+  Employees: 1 rows
+  Employee_Salary_Payment: 0 rows
+  admin_users: 1 rows
+Triggers: ['ReduceStockAfterSale', 'IncreaseStockAfterPurchase', 'UpdateSaleTotalAmount', 'UpdatePurchaseTotalAmount']
+Views: ['Sales_Report', 'Inventory_Status', 'Employee_Payment_Summary']
+=== DB: inventory.db (12288 bytes) ===
+Tables: ['admin_users']
+  admin_users: 1 rows
+Triggers: []
+Views: []
+
+=== TEMPLATES AUDIT ===
+Total templates: 36, Used directly: 27, Unused orphan templates: 8
+Unused: ['customers.html', 'index.html', 'inventory.html', 'products.html', 'purchases.html', 'reports.html', 'sales.html', 'suppliers.html']
