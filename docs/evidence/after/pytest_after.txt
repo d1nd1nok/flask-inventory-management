@@ -1,0 +1,105 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- /Users/sdilnaz/Desktop/reeng/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/sdilnaz/Desktop/reeng/project
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collecting ... collected 78 items
+
+tests/test_db_and_triggers.py::test_init_database_is_idempotent_and_creates_all_schema_objects PASSED [  1%]
+tests/test_db_and_triggers.py::test_foreign_key_enforcement_rejects_orphan_sale PASSED [  2%]
+tests/test_db_and_triggers.py::test_db_session_rolls_back_on_exception PASSED [  3%]
+tests/test_db_and_triggers.py::test_sale_triggers_reduce_stock_and_update_total_amount PASSED [  5%]
+tests/test_db_and_triggers.py::test_sale_trigger_blocks_overselling_via_check_constraint PASSED [  6%]
+tests/test_db_and_triggers.py::test_purchase_triggers_increase_stock_and_update_total_amount PASSED [  7%]
+tests/test_db_and_triggers.py::test_legacy_production_db_snapshot_backwards_compatibility PASSED [  8%]
+tests/test_routes_catalog.py::TestAuthentication::test_login_page_renders PASSED [ 10%]
+tests/test_routes_catalog.py::TestAuthentication::test_invalid_login_shows_error PASSED [ 11%]
+tests/test_routes_catalog.py::TestAuthentication::test_index_redirects_to_dashboard_when_authenticated PASSED [ 12%]
+tests/test_routes_catalog.py::TestAuthentication::test_logout_clears_session PASSED [ 14%]
+tests/test_routes_catalog.py::TestAuthentication::test_valid_login_succeeds PASSED [ 15%]
+tests/test_routes_catalog.py::TestCustomerRoutes::test_add_list_search_edit_customer PASSED [ 16%]
+tests/test_routes_catalog.py::TestCustomerRoutes::test_customer_validation_and_not_found PASSED [ 17%]
+tests/test_routes_catalog.py::TestProductRoutes::test_add_list_search_edit_product PASSED [ 19%]
+tests/test_routes_catalog.py::TestProductRoutes::test_product_validation_and_not_found PASSED [ 20%]
+tests/test_routes_catalog.py::TestSuppliersLocationsEmployeesCategories::test_suppliers_crud_and_search PASSED [ 21%]
+tests/test_routes_catalog.py::TestSuppliersLocationsEmployeesCategories::test_locations_crud PASSED [ 23%]
+tests/test_routes_catalog.py::TestSuppliersLocationsEmployeesCategories::test_employees_and_salary_payments PASSED [ 24%]
+tests/test_routes_catalog.py::TestSuppliersLocationsEmployeesCategories::test_categories_add_and_duplicate PASSED [ 25%]
+tests/test_routes_transactions_and_reports.py::TestSalesWorkflow::test_new_sale_walking_customer_updates_stock_and_details PASSED [ 26%]
+tests/test_routes_transactions_and_reports.py::TestSalesWorkflow::test_sale_validation_and_missing_details PASSED [ 28%]
+tests/test_routes_transactions_and_reports.py::TestPurchaseWorkflow::test_new_purchase_with_indexed_js_keys_and_new_supplier PASSED [ 29%]
+tests/test_routes_transactions_and_reports.py::TestPurchaseWorkflow::test_new_purchase_existing_supplier_creates_new_location_inventory PASSED [ 30%]
+tests/test_routes_transactions_and_reports.py::TestPurchaseWorkflow::test_purchase_validation_and_not_found PASSED [ 32%]
+tests/test_routes_transactions_and_reports.py::TestTransferAndAjaxEndpoints::test_api_product_and_customer PASSED [ 33%]
+tests/test_routes_transactions_and_reports.py::TestTransferAndAjaxEndpoints::test_api_inventory_transfer_success_and_errors PASSED [ 34%]
+tests/test_routes_transactions_and_reports.py::TestTransferAndAjaxEndpoints::test_web_inventory_transfer_page_and_post PASSED [ 35%]
+tests/test_routes_transactions_and_reports.py::TestReportsDashboardAndHealth::test_dashboard_and_reports_render PASSED [ 37%]
+tests/test_routes_transactions_and_reports.py::TestReportsDashboardAndHealth::test_health_endpoint_ok_and_degraded PASSED [ 38%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/] PASSED [ 39%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/dashboard] PASSED [ 41%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/products] PASSED [ 42%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/customers] PASSED [ 43%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/suppliers] PASSED [ 44%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/sales] PASSED [ 46%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/purchases] PASSED [ 47%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/locations] PASSED [ 48%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/employees] PASSED [ 50%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/categories] PASSED [ 51%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/reports] PASSED [ 52%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/reports/sales] PASSED [ 53%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/reports/inventory] PASSED [ 55%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/inventory/transfer] PASSED [ 56%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/api/product/1] PASSED [ 57%]
+tests/test_security_regression.py::test_protected_routes_require_authentication[/api/customer/1] PASSED [ 58%]
+tests/test_security_regression.py::test_search_endpoints_are_safe_against_sql_injection PASSED [ 60%]
+tests/test_security_regression.py::test_secret_key_is_never_hardcoded_default PASSED [ 61%]
+tests/test_security_regression.py::test_importing_app_module_does_not_mutate_production_db PASSED [ 62%]
+tests/test_security_regression.py::test_api_transfer_does_not_leak_internal_sqlite_error PASSED [ 64%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_positive_int_valid PASSED [ 65%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_positive_int_invalid[0] PASSED [ 66%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_positive_int_invalid[-5] PASSED [ 67%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_positive_int_invalid[abc] PASSED [ 69%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_positive_int_invalid[None] PASSED [ 70%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_positive_int_invalid[] PASSED [ 71%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_non_negative_int_valid PASSED [ 73%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_non_negative_int_invalid[-1] PASSED [ 74%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_non_negative_int_invalid[3.5] PASSED [ 75%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_non_negative_int_invalid[bad] PASSED [ 76%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_non_negative_int_invalid[None] PASSED [ 78%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_non_negative_float_valid PASSED [ 79%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_non_negative_float_invalid[-0.01] PASSED [ 80%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_non_negative_float_invalid[nan_text] PASSED [ 82%]
+tests/test_services_unit.py::TestNumericValidators::test_parse_non_negative_float_invalid[None] PASSED [ 83%]
+tests/test_services_unit.py::TestFormItemParsers::test_extract_sale_items_indexed_js_format PASSED [ 84%]
+tests/test_services_unit.py::TestFormItemParsers::test_extract_sale_items_bracket_list_format PASSED [ 85%]
+tests/test_services_unit.py::TestFormItemParsers::test_extract_sale_items_rejects_negative_quantity PASSED [ 87%]
+tests/test_services_unit.py::TestFormItemParsers::test_extract_purchase_items_indexed_js_regression PASSED [ 88%]
+tests/test_services_unit.py::TestFormItemParsers::test_extract_purchase_items_legacy_bracket_format PASSED [ 89%]
+tests/test_services_unit.py::TestFormItemParsers::test_extract_items_plain_dict_empty_returns_empty PASSED [ 91%]
+tests/test_services_unit.py::TestTransferService::test_transfer_creates_destination_row_and_logs_history PASSED [ 92%]
+tests/test_services_unit.py::TestTransferService::test_transfer_accumulates_existing_destination_row PASSED [ 93%]
+tests/test_services_unit.py::TestTransferService::test_transfer_rejects_insufficient_stock PASSED [ 94%]
+tests/test_services_unit.py::TestTransferService::test_transfer_rejects_same_source_and_destination PASSED [ 96%]
+tests/test_services_unit.py::TestTransferService::test_transfer_rejects_non_positive_quantity PASSED [ 97%]
+tests/test_services_unit.py::TestReportingHelpers::test_build_sales_report_charts_handles_uncategorized PASSED [ 98%]
+tests/test_services_unit.py::TestReportingHelpers::test_build_inventory_summary_aggregates_totals PASSED [100%]
+
+- generated xml file: /Users/sdilnaz/Desktop/reeng/project/docs/evidence/after/junit.xml -
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.15-final-0 _______________
+
+Name                                   Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------
+app.py                                    68      5     12      4    89%   39, 89->92, 92->101, 118-121
+inventory_app/__init__.py                  3      0      0      0   100%
+inventory_app/db.py                       38      0      8      1    98%   24->26
+inventory_app/routes_catalog.py          234      2     40      3    98%   121, 296, 373->389
+inventory_app/routes_reports.py           55      0      0      0   100%
+inventory_app/routes_transactions.py     165      3     32      2    97%   37->43, 222->215, 334-336
+inventory_app/services.py                111      0     30      2    99%   106->103, 123->120
+----------------------------------------------------------------------------------
+TOTAL                                    674     10    122     12    97%
+Required test coverage of 85% reached. Total coverage: 97.24%
+============================== 78 passed in 4.10s ==============================
