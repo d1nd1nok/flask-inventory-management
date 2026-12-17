@@ -343,7 +343,12 @@ def employee_salary():
             ORDER BY esp.Date DESC
             """
         ).fetchall()
-    return render_template("employees/salary.html", employees=staff, payments=payments)
+    return render_template(
+        "employees/salary.html",
+        employees=staff,
+        payments=payments,
+        datetime=datetime,
+    )
 
 
 @login_required
